@@ -15,7 +15,7 @@ Pages: Home, Help (FAQ), About, Contact, Terms, Privacy, Delete account. Text li
   Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
   Claude-Session: <the session URL given in the session's system reminder>
   ```
-- **A push to `main` deploys production** (GitHub Actions builds, rsyncs to cPanel and touches `tmp/restart.txt`). Work on a branch and merge only when the user says so. Do not push when the user says not to.
+- **Deploy to production is manual** (`deploy.yml`: GitHub Actions builds, rsyncs to cPanel and touches `tmp/restart.txt`). A push to `main` does not deploy by itself. Work on a branch and merge only when the user says so. Do not push when the user says not to.
 - **Server rule (verbatim):** "Do not deploy, restart containers, alter databases, change secrets, or modify the Accounting stack without explicit approval." First report findings and the proposed change, then wait for authorization.
 - Never commit secrets (`.env.local`, SMTP password). Production values live in cPanel.
 - Plain, short copy. No hype, no em dashes, nothing that reads as machine-written.
@@ -30,3 +30,9 @@ Pages: Home, Help (FAQ), About, Contact, Terms, Privacy, Delete account. Text li
 
 ## Open items
 See section 2 of `ZCaption/docs/ROADMAP.md` (real screenshots, pricing section, store badges, SMTP test, Search Console, legal review).
+
+## CI and GitHub Actions credits (owner decision, 2026-12-01)
+- CI never runs by itself. The `ci` workflow only starts when the owner starts it by hand (Actions tab, or `gh workflow run ci.yml --ref <branch>`). No push or pull request starts it.
+- Agents never start a CI run. Run `npm run typecheck`, `npm run lint` and `npm test` locally (and the server tests), and say when a manual CI run would help.
+- Documentation, copy and content changes do not need CI. Do not ask for it.
+- Deploy (`deploy.yml`) is manual too: started by hand from the Actions tab, and it only deploys when the run is on `main`. A push to `main` no longer deploys by itself. Never push to `main` without approval.
