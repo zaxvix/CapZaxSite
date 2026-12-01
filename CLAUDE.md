@@ -30,3 +30,9 @@ Pages: Home, Help (FAQ), About, Contact, Terms, Privacy, Delete account. Text li
 
 ## Open items
 See section 2 of `ZCaption/docs/ROADMAP.md` (real screenshots, pricing section, store badges, SMTP test, Search Console, legal review).
+
+## CI and GitHub Actions credits (owner decision, 2026-12-01)
+- CI never runs by itself. The `ci` workflow only starts when the owner starts it by hand (Actions tab, or `gh workflow run ci.yml --ref <branch>`). No push or pull request starts it.
+- Agents never start a CI run. Run `npm run typecheck`, `npm run lint` and `npm test` locally (and the server tests), and say when a manual CI run would help.
+- Documentation, copy and content changes do not need CI. Do not ask for it.
+- Deploy workflows that run on push to `main` are not CI and are unchanged. Never push to `main` without approval.
