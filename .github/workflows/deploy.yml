@@ -1,9 +1,8 @@
 name: Deploy Capzax site
 
 on:
-  push:
-    branches:
-      - main
+  # Manual only (owner decision 2026-12-01). Run it from the Actions tab with branch main.
+  workflow_dispatch:
 
 concurrency:
   group: deploy
@@ -11,6 +10,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Only main can reach production, even when the run is started by hand from another branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
