@@ -14,7 +14,7 @@ npm run build
 Contact form needs the SMTP variables from `.env.example` (put them in `.env.local` to test; never commit them).
 
 ## Deploy (same pipeline as zaxvix-web)
-Push to `main` → GitHub Actions builds the standalone bundle → rsync to `$DEPLOY_PATH/current/` → touch `$DEPLOY_PATH/tmp/restart.txt`.
+Owner manually dispatches the deployment workflow on `main` → GitHub Actions builds the standalone bundle → rsync to `$DEPLOY_PATH/current/` → touch `$DEPLOY_PATH/tmp/restart.txt`.
 
 ### One-time setup on cPanel (zaxvix.com hosting)
 1. **Domain:** Domains → Create A New Domain `capzax.com` (addon domain, own document root; not a plain alias). Point capzax.com DNS to the hosting (nameservers or A record). Enable AutoSSL.
@@ -40,3 +40,7 @@ Later, to move to its own server: build with `npm run build`, run `.next/standal
 - `npm audit` (should report 0).
 - The contact endpoint (`/api/contact`) is also used by the Capzax app's Contact screen, so keep its JSON shape (`email`, `subject`, `message`).
 - If `www.capzax.com` should work too, add it as a domain alias in cPanel and make sure AutoSSL covers it (or redirect `www` to the bare domain).
+
+## Deployment records
+
+Every operational release attempt must follow [the repository deployment rules](AGENTS.md) and be recorded in the [central Deployment Registry](https://github.com/zaxvix/zaxvix-engineering/blob/main/deployments/README.md). Local release notes do not replace the required environment-specific record.
